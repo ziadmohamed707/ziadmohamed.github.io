@@ -1,1346 +1,2077 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ziad Mohamed - Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Ziad Mohamed Elsayed · Flutter &amp; Mobile Developer</title>
+    <meta name="description"
+        content="Flutter and mobile developer in Cairo with 4+ years building Android and iOS apps: Clean Architecture, BLoC, REST and Firebase. Apps live on the App Store.">
+    <meta name="author" content="Ziad Mohamed Elsayed">
+    <link rel="canonical" href="https://ziadmohamed707.github.io/ziadmohamed.github.io/">
+    <meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Ziad Mohamed Elsayed · Flutter & Mobile Developer">
+    <meta property="og:description"
+        content="Flutter developer with 4+ years building and shipping Android and iOS apps. Selected work, experience and contact.">
+    <meta property="og:url" content="https://ziadmohamed707.github.io/ziadmohamed.github.io/">
+    <meta property="og:image" content="https://ziadmohamed707.github.io/ziadmohamed.github.io/images/optimized/profile/ziad.jpg">
+    <meta name="twitter:card" content="summary">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ziad Mohamed Elsayed",
+        "jobTitle": "Flutter & Mobile Developer",
+        "url": "https://ziadmohamed707.github.io/ziadmohamed.github.io/",
+        "image": "https://ziadmohamed707.github.io/ziadmohamed.github.io/images/optimized/profile/ziad.jpg",
+        "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+        "alumniOf": "Higher Future Institute for Specialized Technological Studies",
+        "knowsAbout": ["Flutter", "Dart", "Android", "iOS", "Kotlin", "Java", "BLoC", "Clean Architecture", "Firebase", "REST APIs"],
+        "sameAs": [
+            "https://github.com/ziadmohamed707",
+            "https://www.linkedin.com/in/ziad-mohamed-7a5b841a1/"
+        ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
     <style>
+        /* ==========================================================
+           Design tokens
+           ========================================================== */
         :root {
-            --primary-color: #3498db;
-            --secondary-color: #2ecc71;
-            --dark-color: #2c3e50;
-            --light-color: #ecf0f1;
-            --accent-color: #e74c3c;
-            --text-color: #333;
-            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            --transition: all 0.3s ease;
+            --bg: #F5F4F0;
+            --surface: #FFFFFF;
+            --surface-2: #ECEAE4;
+            --ink: #14161A;
+            --ink-2: #393E46;
+            --muted: #5C616A;
+            --line: #DEDBD3;
+            --accent: #2349C4;
+            --accent-hover: #1A389C;
+            --accent-ink: #FFFFFF;
+            --accent-soft: #E3E8F8;
+            --live: #16714A;
+            --live-soft: #DFF1E6;
+            --device: #14161A;
+
+            --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+            --font-body: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif;
+            --font-mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 1px 2px rgba(20, 22, 26, .05), 0 12px 32px -16px rgba(20, 22, 26, .22);
+            --shadow-device: 0 2px 4px rgba(20, 22, 26, .08), 0 24px 48px -20px rgba(20, 22, 26, .35);
+
+            --gutter: 16px;
+            --max: 1160px;
+            --section-space: clamp(72px, 10vw, 128px);
+            --ease: cubic-bezier(.2, .7, .2, 1);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0E1013;
+                --surface: #16191D;
+                --surface-2: #1D2126;
+                --ink: #EDEBE6;
+                --ink-2: #C8CAD0;
+                --muted: #9CA1AA;
+                --line: #2A2F36;
+                --accent: #93A9FF;
+                --accent-hover: #B3C3FF;
+                --accent-ink: #0E1013;
+                --accent-soft: #1C2340;
+                --live: #63D196;
+                --live-soft: #12291D;
+                --device: #2A2E35;
+                --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -16px rgba(0, 0, 0, .6);
+                --shadow-device: 0 2px 4px rgba(0, 0, 0, .3), 0 24px 48px -20px rgba(0, 0, 0, .7);
+            }
+        }
+
+        @media (min-width: 720px) {
+            :root { --gutter: 32px; }
+        }
+
+        /* ==========================================================
+           Base
+           ========================================================== */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            color: var(--text-color);
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-size: 17px;
             line-height: 1.6;
-            background-color: #f9f9f9;
-            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin: 0;
+            text-wrap: balance;
+        }
+
+        p { margin: 0; text-wrap: pretty; }
+        ul, ol { margin: 0; padding: 0; }
+
+        a { color: inherit; }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px;
         }
 
         .container {
-            max-width: 1200px;
+            width: 100%;
+            max-width: calc(var(--max) + var(--gutter) * 2);
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 var(--gutter);
         }
 
-        /* Header */
-        header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 20px 0;
-            position: relative;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .logo span {
-            color: var(--accent-color);
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        nav ul li {
-            margin-left: 20px;
-        }
-
-        nav ul li a {
-            color: white;
+        .skip-link {
+            position: absolute;
+            left: 16px;
+            top: -60px;
+            z-index: 100;
+            background: var(--ink);
+            color: var(--bg);
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
             text-decoration: none;
             font-weight: 500;
-            transition: var(--transition);
-            padding: 8px 12px;
-            border-radius: 4px;
         }
 
-        nav ul li a:hover {
-            background-color: rgba(255, 255, 255, 0.2);
+        .skip-link:focus { top: 12px; }
+
+        .visually-hidden {
+            position: absolute !important;
+            width: 1px; height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
         }
 
-        /* Strengths Section */
-        #strengths {
-            background-color: var(--light-color);
-            padding: 100px 0;
+        .icon {
+            width: 18px;
+            height: 18px;
+            flex: none;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
-        .strengths-list {
-            list-style: none;
-            padding-left: 0;
-            margin-top: 30px;
+        .icon--fill { fill: currentColor; stroke: none; }
+
+        .mono {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.02em;
         }
 
-        .strengths-list li {
-            margin-bottom: 18px;
-            font-size: 16px;
-            line-height: 1.7;
-            padding-left: 35px;
-            position: relative;
-            color: var(--text-color);
-        }
-
-        .strengths-list li::before {
-            content: "\f00c";
-            font-family: "Font Awesome 6 Free";
-            font-weight: 900;
-            position: absolute;
-            left: 0;
-            top: 7px;
-            color: var(--secondary-color);
-            font-size: 18px;
-        }
-
-        .strengths-list li strong {
-            color: var(--dark-color);
-            font-weight: 600;
-        }
-
-        /* Tech Stack Section */
-        #tech-stack {
-            background-color: white;
-            padding: 100px 0;
-        }
-
-        .tech-categories {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
-        }
-
-        .tech-category {
-            background-color: var(--light-color);
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-        }
-
-        .tech-category:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-        }
-
-        .tech-category h3 {
-            font-size: 20px;
-            color: var(--primary-color);
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid var(--secondary-color);
-        }
-
-        .tech-category ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .tech-category ul li {
-            margin-bottom: 12px;
-            font-size: 15px;
-            padding-left: 28px;
-            position: relative;
-            line-height: 1.6;
-            color: var(--text-color);
-        }
-
-        .tech-category ul li::before {
-            content: "\f0da";
-            font-family: "Font Awesome 6 Free";
-            font-weight: 900;
-            position: absolute;
-            left: 0;
-            top: 5px;
-            color: var(--primary-color);
-            font-size: 16px;
-        }
-
-        .tech-category ul li strong {
-            font-weight: 600;
-            color: var(--dark-color);
-        }
-
-        /* Hero Section */
-        .hero {
-            display: flex;
+        /* ==========================================================
+           Buttons & links
+           ========================================================== */
+        .btn {
+            display: inline-flex;
             align-items: center;
-            padding: 100px 0;
-            background-color: var(--dark-color);
-            color: white;
+            gap: 8px;
+            min-height: 46px;
+            padding: 0 20px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font: 500 15px/1 var(--font-body);
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
         }
 
-        .hero .container {
+        .btn:active { transform: translateY(1px); }
+
+        .btn--primary { background: var(--accent); color: var(--accent-ink); }
+        .btn--primary:hover { background: var(--accent-hover); }
+
+        .btn--ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+        .btn--ghost:hover { border-color: var(--ink); }
+
+        .btn .icon { width: 16px; height: 16px; }
+
+        .link-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent);
+            font-weight: 500;
+            font-size: 15px;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color .2s var(--ease);
+        }
+
+        .link-arrow:hover { border-bottom-color: currentColor; }
+        .link-arrow .icon { width: 15px; height: 15px; transition: transform .2s var(--ease); }
+        .link-arrow:hover .icon { transform: translate(2px, -2px); }
+
+        /* ==========================================================
+           Header
+           ========================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            backdrop-filter: saturate(1.4) blur(10px);
+            -webkit-backdrop-filter: saturate(1.4) blur(10px);
+            border-bottom: 1px solid transparent;
+            transition: border-color .2s var(--ease);
+        }
+
+        .site-header.is-scrolled { border-bottom-color: var(--line); }
+
+        .header-inner {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            width: 100%;
+            height: 64px;
+            gap: 16px;
         }
 
-        .hero-content {
-            flex: 1;
-            padding-right: 50px;
-            text-align: center;
+        .wordmark {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 10px;
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: -0.01em;
         }
+
+        .wordmark .mono { color: var(--muted); font-size: 12px; font-weight: 400; }
+
+        .nav-list {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-list a {
+            position: relative;
+            display: block;
+            padding: 8px 12px;
+            text-decoration: none;
+            font-size: 15px;
+            color: var(--ink-2);
+            border-radius: 8px;
+            transition: color .2s var(--ease);
+        }
+
+        .nav-list a:hover { color: var(--ink); }
+
+        .nav-list a[aria-current="true"] { color: var(--ink); }
+
+        .nav-list a[aria-current="true"]::after {
+            content: "";
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 2px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--accent);
+        }
+
+        .nav-cta { margin-left: 8px; min-height: 40px; padding: 0 16px; }
+        .nav-list a.nav-cta, .nav-list a.nav-cta:hover { color: var(--accent-ink); }
+
+        .nav-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: transparent;
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        @media (max-width: 860px) {
+            .nav-toggle { display: inline-flex; }
+
+            .site-nav {
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                border-bottom: 1px solid var(--line);
+                padding: 8px var(--gutter) 20px;
+                display: none;
+            }
+
+            .site-nav.is-open { display: block; }
+
+            .nav-list { flex-direction: column; align-items: stretch; gap: 0; }
+
+            .nav-list a {
+                padding: 14px 4px;
+                font-size: 17px;
+                border-bottom: 1px solid var(--line);
+                border-radius: 0;
+            }
+
+            .nav-list a[aria-current="true"]::after { display: none; }
+
+            .nav-cta { margin: 16px 0 0; justify-content: center; }
+            .nav-list li:last-child a.nav-cta { border-bottom: 0; padding: 0 16px; }
+        }
+
+        /* No-JS fallback: the menu cannot open without script, so show links inline */
+        .no-js .nav-toggle { display: none; }
+        .no-js .site-nav { position: static; display: block; border: 0; padding: 0; background: none; }
+
+        /* ==========================================================
+           Sections
+           ========================================================== */
+        .section { padding: var(--section-space) 0; }
+        .section + .section { border-top: 1px solid var(--line); }
+
+        .section-head {
+            display: grid;
+            gap: 12px;
+            margin-bottom: clamp(36px, 5vw, 56px);
+            max-width: 720px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 20px;
+            height: 1px;
+            background: currentColor;
+        }
+
+        .section-title { font-size: clamp(32px, 4.4vw, 48px); }
+
+        .section-lede { color: var(--ink-2); font-size: 18px; max-width: 620px; }
+
+        /* ==========================================================
+           Hero
+           ========================================================== */
+        .hero { padding: clamp(40px, 7vw, 96px) 0 clamp(56px, 8vw, 104px); }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+            gap: clamp(40px, 6vw, 80px);
+            align-items: center;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 16px;
+            margin-bottom: 28px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px 6px 10px;
+            border-radius: 999px;
+            background: var(--live-soft);
+            color: var(--live);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .hero-meta .mono { color: var(--muted); }
 
         .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-            line-height: 1.2;
+            font-size: clamp(40px, 6.2vw, 72px);
+            line-height: 1.02;
+            letter-spacing: -0.035em;
+            margin-bottom: 24px;
         }
 
-        .hero p {
-            font-size: 18px;
-            margin-bottom: 30px;
-            opacity: 0.9;
+        .hero h1 em {
+            font-style: normal;
+            color: var(--accent);
         }
 
-        .hero-btn {
-            display: inline-block;
-            background: var(--secondary-color);
-            color: white;
-            padding: 12px 30px;
-            border-radius: 30px;
-            text-decoration: none;
+        .hero-lede {
+            font-size: clamp(17px, 1.6vw, 19px);
+            color: var(--ink-2);
+            max-width: 560px;
+            margin-bottom: 32px;
+        }
+
+        .hero-lede strong { color: var(--ink); font-weight: 500; }
+
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            min-height: 100%;
+        }
+
+        .hero-visual .device { width: min(54%, 250px); }
+
+        .hero-visual .device:first-child {
+            transform: translate(14%, 6%) rotate(-4deg);
+            z-index: 0;
+        }
+
+        .hero-visual .device:last-child {
+            transform: translate(-14%, -4%) rotate(3deg);
+            z-index: 1;
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin: clamp(56px, 7vw, 88px) 0 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .fact {
+            padding: 20px 20px 0 0;
+            margin: 0;
+        }
+
+        .fact + .fact { padding-left: 20px; border-left: 1px solid var(--line); }
+
+        .fact dt {
+            font-family: var(--font-display);
+            font-size: clamp(26px, 3vw, 34px);
             font-weight: 600;
-            transition: var(--transition);
-            box-shadow: var(--shadow);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
         }
 
-        .hero-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        .fact dd { margin: 6px 0 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-visual { max-width: 420px; margin: 0 auto 32px; width: 100%; }
+            .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .fact:nth-child(3) { padding-left: 0; border-left: 0; }
+            .fact:nth-child(n+3) { padding-top: 24px; }
         }
 
-        .hero-image {
-            flex: 1;
-            text-align: center;
-        }
-
-        .hero-image img {
-            width: 300px;
-            height: 300px;
-            border-radius: 50%;
-            border: 5px solid var(--light-color);
-            object-fit: cover;
-            box-shadow: var(--shadow);
-        }
-
-        /* About Section */
-        .about {
-            padding: 100px 0;
-            background-color: var(--light-color);
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 60px;
+        /* ==========================================================
+           Device frames
+           ========================================================== */
+        .device {
             position: relative;
+            margin: 0;
+            padding: 7px;
+            border-radius: 34px;
+            background: var(--device);
+            box-shadow: var(--shadow-device);
         }
 
-        .section-title h2 {
-            font-size: 36px;
-            position: relative;
-            display: inline-block;
-            padding-bottom: 10px;
-        }
-
-        .section-title h2::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
+        .device img {
             width: 100%;
-            height: 3px;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            aspect-ratio: 600 / 1299;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 27px;
+            background: var(--surface-2);
         }
 
-        .about-content {
+        .browser {
+            margin: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            box-shadow: var(--shadow);
+        }
+
+        .browser-bar {
             display: flex;
             align-items: center;
+            gap: 6px;
+            height: 34px;
+            padding: 0 14px;
+            border-bottom: 1px solid var(--line);
+            background: var(--surface-2);
+        }
+
+        .browser-bar span {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--line);
+        }
+
+        .browser-bar .mono {
+            width: auto;
+            height: auto;
+            background: none;
+            border-radius: 0;
+            margin-left: 10px;
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ==========================================================
+           About
+           ========================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: clamp(32px, 6vw, 96px);
+            align-items: start;
+        }
+
+        .portrait {
+            margin: 0;
+            max-width: 340px;
+        }
+
+        .portrait img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: var(--radius);
+            filter: saturate(.92);
+        }
+
+        .portrait figcaption {
+            margin-top: 14px;
+            color: var(--muted);
+        }
+
+        .about-copy { display: grid; gap: 20px; }
+
+        .about-copy > p {
+            font-size: clamp(18px, 1.7vw, 21px);
+            line-height: 1.55;
+            color: var(--ink-2);
+        }
+
+        .about-copy > p:first-of-type { color: var(--ink); }
+
+        .values {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 32px;
+            margin-top: 16px;
+            list-style: none;
+        }
+
+        .values li {
+            padding: 20px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .values h3 {
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0;
+            margin-bottom: 6px;
+        }
+
+        .values p { color: var(--muted); font-size: 15.5px; line-height: 1.55; }
+
+        @media (max-width: 860px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .portrait { max-width: 240px; }
+        }
+
+        @media (max-width: 560px) {
+            .values { grid-template-columns: 1fr; }
+        }
+
+        /* ==========================================================
+           Case studies
+           ========================================================== */
+        .case {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: clamp(32px, 5vw, 72px);
+            align-items: center;
+            padding: clamp(40px, 5vw, 64px) 0;
+        }
+
+        .case + .case { border-top: 1px solid var(--line); }
+        .case:first-of-type { padding-top: 0; }
+
+        .case--flip .case-media { order: 2; }
+
+        .case-media {
+            position: relative;
+            padding: clamp(24px, 4vw, 44px);
+            border-radius: calc(var(--radius) + 4px);
+            background: var(--surface-2);
+        }
+
+        .screens {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(10px, 1.6vw, 18px);
+            align-items: start;
+        }
+
+        .screens .shot:nth-child(2) { margin-top: 28px; }
+
+        .shot {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: zoom-in;
+            border-radius: 34px;
+            transition: transform .3s var(--ease);
+        }
+
+        .shot:hover { transform: translateY(-4px); }
+
+        .shot .device { display: block; padding: 5px; border-radius: 26px; }
+        .shot .device img { border-radius: 21px; }
+
+        .browser-shot { border-radius: 12px; }
+        .browser-shot .browser img { width: 100%; aspect-ratio: 1280 / 583; object-fit: cover; object-position: top left; }
+
+        .thumbs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .thumbs .shot { border-radius: 8px; }
+
+        .thumbs img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            object-position: top left;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+        }
+
+        .case-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            color: var(--ink-2);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .tag--live { border-color: transparent; background: var(--live-soft); color: var(--live); }
+        .tag--live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+        .case h3 { font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 12px; }
+
+        .case-summary { color: var(--ink-2); font-size: 18px; margin-bottom: 24px; }
+
+        .case-facts {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px 20px;
+            margin: 0 0 24px;
+            padding: 18px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            font-size: 15px;
+        }
+
+        .case-facts dt { color: var(--muted); font-family: var(--font-mono); font-size: 13px; padding-top: 2px; }
+        .case-facts dd { margin: 0; color: var(--ink); }
+
+        .case-points {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .case-points li {
+            position: relative;
+            padding-left: 22px;
+            color: var(--ink-2);
+            font-size: 16px;
+            line-height: 1.55;
+        }
+
+        .case-points li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 10px;
+            width: 8px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .case-points strong { color: var(--ink); font-weight: 600; }
+
+        .case-links { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+
+        .case-note { color: var(--muted); font-size: 14px; }
+
+        @media (max-width: 900px) {
+            .case { grid-template-columns: 1fr; }
+            .case--flip .case-media { order: 0; }
+        }
+
+        /* ==========================================================
+           Other projects
+           ========================================================== */
+        .more-head {
+            display: flex;
+            align-items: baseline;
             justify-content: space-between;
+            gap: 16px;
+            margin: clamp(48px, 6vw, 72px) 0 8px;
         }
 
-        .about-text {
-            flex: 1;
-            padding-right: 50px;
+        .more-head h3 { font-size: 24px; }
+
+        .more-list { list-style: none; }
+
+        .more-item {
+            display: grid;
+            grid-template-columns: 76px minmax(0, 1fr) auto;
+            gap: 20px;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line);
         }
 
-        .about-text p {
-            margin-bottom: 20px;
+        .more-item .shot { border-radius: 12px; }
+
+        .more-item img {
+            width: 76px;
+            height: 100px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--surface-2);
+        }
+
+        .more-item h4 {
+            font-size: 19px;
+            margin-bottom: 4px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 12px;
+        }
+
+        .more-item p { color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
+        .more-item .stack { margin-top: 6px; color: var(--muted); }
+
+        @media (max-width: 640px) {
+            .more-item { grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: 16px; }
+            .more-item img { width: 64px; height: 86px; }
+            .more-item .more-link { grid-column: 2; }
+        }
+
+        /* ==========================================================
+           Experience timeline
+           ========================================================== */
+        .timeline { list-style: none; }
+
+        .role {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 32px;
+            padding: 32px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .role:last-child { border-bottom: 1px solid var(--line); }
+
+        .role-when { color: var(--muted); padding-top: 4px; }
+
+        .role-when .current {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 12px;
+        }
+
+        .role h3 { font-size: 24px; margin-bottom: 4px; }
+
+        .role-org { color: var(--ink-2); margin-bottom: 16px; }
+
+        .role-points { list-style: none; display: grid; gap: 8px; max-width: 680px; }
+
+        .role-points li {
+            position: relative;
+            padding-left: 22px;
+            color: var(--ink-2);
             font-size: 16px;
         }
 
-        .skills {
-            margin-top: 30px;
-        }
-
-        .skill-item {
-            margin-bottom: 15px;
-        }
-
-        .skill-name {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 5px;
-        }
-
-        .skill-bar {
-            height: 10px;
-            background-color: #ddd;
-            border-radius: 5px;
-            overflow: hidden;
-        }
-
-        .skill-progress {
-            height: 100%;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-            border-radius: 5px;
-        }
-
-        /* Education & Experience */
-        .education-experience {
-            padding: 100px 0;
-            background-color: white;
-        }
-
-        .timeline-container {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 50px;
-        }
-
-        .timeline {
-            flex: 1;
-            padding: 0 20px;
-        }
-
-        .timeline-item {
-            position: relative;
-            padding-left: 30px;
-            margin-bottom: 40px;
-            border-left: 2px solid var(--primary-color);
-        }
-
-        .timeline-item::before {
-            content: '';
+        .role-points li::before {
+            content: "";
             position: absolute;
-            width: 15px;
-            height: 15px;
-            background: var(--primary-color);
-            border-radius: 50%;
-            left: -8px;
-            top: 0;
+            left: 2px;
+            top: 11px;
+            width: 8px;
+            height: 2px;
+            background: var(--muted);
         }
 
-        .timeline-item .date {
-            color: var(--primary-color);
-            font-weight: 600;
-            margin-bottom: 5px;
+        .role-stack { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+        @media (max-width: 720px) {
+            .role { grid-template-columns: 1fr; gap: 8px; }
         }
 
-        .timeline-item h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-        }
-
-        /* Projects Section */
-        .projects {
-            padding: 100px 0;
-            background-color: var(--light-color);
-        }
-
-        .project-grid {
+        /* ==========================================================
+           Skills
+           ========================================================== */
+        .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 30px;
-        }
-
-        .project-card {
-            background-color: white;
-            border-radius: 10px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
             overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
         }
 
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        .skill-group {
+            background: var(--surface);
+            padding: 28px;
         }
 
-        .project-image {
-            height: 300px;
-            overflow: hidden;
-            position: relative;
+        .skill-group h3 {
+            font-size: 19px;
+            margin-bottom: 4px;
         }
 
-        .project-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
+        .skill-group > p { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+
+        .chips li {
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: var(--surface-2);
+            color: var(--ink);
+            font-size: 14.5px;
+            line-height: 1.3;
         }
 
-        .project-card:hover .project-image img {
-            transform: scale(1.1);
+        .skill-group--wide { grid-column: span 2; }
+
+        @media (max-width: 960px) {
+            .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .skill-group--wide { grid-column: span 2; }
         }
 
-        .project-image-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(44, 62, 80, 0.7);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: var(--transition);
-            pointer-events: none;
+        @media (max-width: 600px) {
+            .skills-grid { grid-template-columns: 1fr; }
+            .skill-group--wide { grid-column: auto; }
+            .skill-group { padding: 22px; }
         }
 
-        .project-image-overlay i {
-            font-size: 48px;
-        }
-
-        .project-card:hover .project-image-overlay {
-            opacity: 1;
-        }
-
-        .project-info {
-            padding: 20px;
-        }
-
-        .project-info h3 {
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .project-info p {
-            margin-bottom: 15px;
-            font-size: 14px;
-            color: #666;
-        }
-
-        .project-links {
-            display: flex;
-        }
-
-        .project-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px 15px;
-            margin-right: 10px;
-            background-color: var(--primary-color);
-            color: white;
-            text-decoration: none;
-            border-radius: 4px;
-            font-size: 14px;
-            transition: var(--transition);
-        }
-
-        .project-links a:hover {
-            background-color: var(--secondary-color);
-        }
-
-        .project-links a i {
-            margin-right: 5px;
-        }
-
-        /* Certificates Section */
-        .certificates {
-            padding: 100px 0;
-            background-color: white;
-        }
-
-        .certificate-grid {
+        /* ==========================================================
+           Teaching + Education
+           ========================================================== */
+        .split {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 30px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: clamp(40px, 6vw, 96px);
         }
 
-        .certificate-card {
-            background-color: var(--light-color);
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: var(--shadow);
-            text-align: center;
-            transition: var(--transition);
+        .panel h2 { font-size: clamp(28px, 3.4vw, 38px); margin: 12px 0 20px; }
+
+        .panel-lede { color: var(--ink-2); font-size: 17px; margin-bottom: 24px; }
+
+        .teach-card {
+            padding: 24px;
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--line);
         }
 
-        .certificate-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        .teach-card h3 { font-size: 20px; margin-bottom: 2px; }
+        .teach-card .mono { color: var(--muted); display: block; margin-bottom: 16px; }
+
+        .edu-list { list-style: none; }
+
+        .edu-list li {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 4px 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--line);
         }
 
-        .certificate-card i {
-            font-size: 40px;
-            color: var(--primary-color);
-            margin-bottom: 15px;
+        .edu-list li:first-child { border-top: 1px solid var(--line); }
+
+        .edu-list strong { font-weight: 600; font-size: 16px; }
+        .edu-list span { color: var(--muted); font-size: 15px; grid-column: 1; }
+        .edu-list .mono { color: var(--muted); grid-column: 2; grid-row: 1; text-align: right; white-space: nowrap; }
+
+        .edu-degree {
+            padding: 24px;
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            margin-bottom: 28px;
         }
 
-        .certificate-card h3 {
-            font-size: 18px;
-            margin-bottom: 10px;
+        .edu-degree h3 { font-size: 20px; margin-bottom: 4px; }
+        .edu-degree p { color: var(--ink-2); font-size: 15.5px; }
+
+        .edu-degree .grade {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
         }
 
-        .certificate-card p {
-            font-size: 14px;
-            color: #666;
+        .subhead {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 400;
+            margin-bottom: 8px;
         }
 
-        /* Contact Section */
+        @media (max-width: 860px) {
+            .split { grid-template-columns: 1fr; }
+        }
+
+        /* ==========================================================
+           Contact
+           ========================================================== */
         .contact {
-            padding: 100px 0;
-            background-color: var(--light-color);
+            background: var(--ink);
+            color: var(--bg);
+            border-top: 0 !important;
         }
 
-        .contact-content {
+        .contact .eyebrow { color: color-mix(in srgb, var(--bg) 65%, transparent); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+            gap: clamp(40px, 6vw, 80px);
+            align-items: end;
+        }
+
+        .contact h2 {
+            font-size: clamp(36px, 5.4vw, 64px);
+            letter-spacing: -0.03em;
+            margin: 14px 0 20px;
+        }
+
+        .contact-lede {
+            color: color-mix(in srgb, var(--bg) 78%, transparent);
+            font-size: 18px;
+            max-width: 520px;
+            margin-bottom: 32px;
+        }
+
+        .email-row {
             display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .email-link {
+            font-family: var(--font-display);
+            font-size: clamp(20px, 2.6vw, 30px);
+            font-weight: 500;
+            color: var(--bg);
+            text-decoration: none;
+            border-bottom: 1px solid color-mix(in srgb, var(--bg) 40%, transparent);
+            padding-bottom: 2px;
+            word-break: break-all;
+            transition: border-color .2s var(--ease);
+        }
+
+        .email-link:hover { border-bottom-color: var(--bg); }
+
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 36px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, var(--bg) 30%, transparent);
+            background: transparent;
+            color: var(--bg);
+            font: 500 14px/1 var(--font-body);
+            cursor: pointer;
+            transition: border-color .2s var(--ease);
+        }
+
+        .copy-btn:hover { border-color: var(--bg); }
+        .copy-btn .icon { width: 15px; height: 15px; }
+
+        .contact .btn--primary { background: var(--bg); color: var(--ink); }
+        .contact .btn--primary:hover { background: color-mix(in srgb, var(--bg) 85%, var(--ink)); }
+
+        .contact-links { list-style: none; display: grid; }
+
+        .contact-links a {
+            display: flex;
+            align-items: center;
             justify-content: space-between;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid color-mix(in srgb, var(--bg) 18%, transparent);
+            text-decoration: none;
+            color: var(--bg);
+            font-size: 17px;
+            transition: padding .2s var(--ease);
         }
 
-        .contact-info {
-            flex: 1;
-            padding-right: 50px;
+        .contact-links li:first-child a { border-top: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); }
+
+        .contact-links a:hover { padding-left: 6px; }
+
+        .contact-links .label { display: inline-flex; align-items: center; gap: 12px; }
+
+        .contact-links .mono { color: color-mix(in srgb, var(--bg) 60%, transparent); }
+
+        .contact :focus-visible { outline-color: var(--bg); }
+
+        @media (max-width: 860px) {
+            .contact-grid { grid-template-columns: 1fr; }
         }
 
-        .contact-info p {
-            margin-bottom: 20px;
+        /* ==========================================================
+           Footer
+           ========================================================== */
+        .site-footer {
+            background: var(--ink);
+            color: color-mix(in srgb, var(--bg) 60%, transparent);
+            padding: 0 0 32px;
+        }
+
+        .footer-inner {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 24px;
+            border-top: 1px solid color-mix(in srgb, var(--bg) 14%, transparent);
+            font-size: 14px;
+        }
+
+        .site-footer a { color: inherit; text-decoration: none; }
+        .site-footer a:hover { color: var(--bg); }
+
+        /* ==========================================================
+           Lightbox
+           ========================================================== */
+        .lightbox {
+            width: min(100vw, 1100px);
+            max-width: 100vw;
+            max-height: 100dvh;
+            margin: auto;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            overflow: visible;
+        }
+
+        .lightbox::backdrop { background: rgba(8, 9, 11, .86); }
+
+        .lightbox-inner {
+            display: grid;
+            grid-template-columns: 48px minmax(0, 1fr) 48px;
             align-items: center;
+            gap: 12px;
+            padding: 56px 12px 16px;
         }
 
-        .contact-info p i {
-            margin-right: 15px;
-            font-size: 20px;
-            width: 40px;
-            height: 40px;
-            background-color: var(--primary-color);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+        .lightbox figure { margin: 0; text-align: center; }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: calc(100dvh - 140px);
+            margin: 0 auto;
+            border-radius: 12px;
+            background: #1a1d21;
         }
 
-        .social-links {
-            margin-top: 30px;
-        }
+        .lightbox figcaption { margin-top: 12px; font-size: 14px; color: rgba(255, 255, 255, .75); }
 
-        .social-links a {
+        .lb-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: var(--primary-color);
-            color: white;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
-            margin-right: 10px;
-            transition: var(--transition);
-        }
-
-        .social-links a:hover {
-            background-color: var(--secondary-color);
-            transform: translateY(-3px);
-        }
-
-        .contact-form {
-            flex: 1;
-            background-color: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: var(--shadow);
-        }
-
-        .contact-form .form-group {
-            margin-bottom: 20px;
-        }
-
-        .contact-form label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 500;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            transition: var(--transition);
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
-        }
-
-        .contact-form button {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, .25);
+            background: rgba(255, 255, 255, .06);
+            color: #fff;
             cursor: pointer;
-            transition: var(--transition);
-            font-weight: 600;
-            font-family: 'Poppins', sans-serif;
         }
 
-        .contact-form button:hover {
-            background-color: var(--secondary-color);
+        .lb-btn:hover { background: rgba(255, 255, 255, .14); }
+        .lb-btn:disabled { opacity: .3; cursor: default; }
+        .lb-btn:focus-visible { outline-color: #fff; }
+
+        .lb-close { position: absolute; top: 4px; right: 12px; }
+
+        @media (max-width: 600px) {
+            .lightbox-inner { grid-template-columns: 1fr 1fr; padding-top: 60px; }
+            .lightbox figure { grid-column: 1 / -1; grid-row: 1; }
+            .lb-prev { justify-self: end; }
         }
 
-        .form-success {
-            display: none;
-            background-color: #d4edda;
-            color: #155724;
-            padding: 12px;
-            border-radius: 5px;
-            margin-top: 15px;
-            text-align: center;
+        /* ==========================================================
+           Motion
+           ========================================================== */
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity .6s var(--ease), transform .6s var(--ease);
         }
 
-        /* Footer */
-        footer {
-            background-color: var(--dark-color);
-            color: white;
-            padding: 30px 0;
-            text-align: center;
+        .js .reveal.is-visible { opacity: 1; transform: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+
+            *, *::before, *::after {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+
+            .js .reveal { opacity: 1; transform: none; }
+            .shot:hover { transform: none; }
         }
 
-        footer p {
-            margin-bottom: 10px;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 992px) {
-            .hero {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .hero-content {
-                padding-right: 0;
-                margin-bottom: 50px;
-            }
-
-            .about-content {
-                flex-direction: column;
-            }
-
-            .about-text {
-                padding-right: 0;
-                margin-bottom: 30px;
-            }
-
-            .timeline-container {
-                flex-direction: column;
-            }
-
-            .timeline {
-                margin-bottom: 50px;
-            }
-
-            .contact-content {
-                flex-direction: column;
-            }
-
-            .contact-info {
-                padding-right: 0;
-                margin-bottom: 50px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .project-grid {
-                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            }
-
-            .certificate-grid {
-                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            }
-
-            .nav-container {
-                flex-direction: column;
-            }
-
-            .logo {
-                margin-bottom: 20px;
-            }
-
-            nav ul {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .hero h1 {
-                font-size: 36px;
-            }
-
-            .section-title h2 {
-                font-size: 28px;
-            }
-
-            .project-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .certificate-grid {
-                grid-template-columns: 1fr;
-            }
+        @media print {
+            .site-header, .lightbox, .hero-visual, .case-media, .copy-btn { display: none !important; }
+            .contact, .site-footer { background: none; color: #000; }
+            .contact *, .site-footer * { color: #000 !important; }
         }
     </style>
 </head>
 
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container nav-container">
-            <div class="logo">Ziad<span>M</span></div>
-            <nav>
-                <ul>
-                    <li><a href="#home">Home</a></li>
+    <!-- Inline SVG icon sprite (replaces the Font Awesome dependency) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol>
+        <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h8" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" /></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+        <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" /></symbol>
+        <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79a4.43 4.43 0 0 0-3.74 2.27c-1.6 2.77-.41 6.87 1.15 9.12.76 1.1 1.67 2.33 2.86 2.29 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.22a9.8 9.8 0 0 0 1.25-2.57 3.98 3.98 0 0 1-2.4-3.65ZM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.05-.51 2.68-1.27Z" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ======================== Header ======================== -->
+    <header class="site-header" id="top">
+        <div class="container header-inner">
+            <a class="wordmark" href="#top" aria-label="Ziad Mohamed, back to top">
+                Ziad Mohamed <span class="mono">Flutter Developer</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+                <span class="visually-hidden">Menu</span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Primary">
+                <ul class="nav-list">
                     <li><a href="#about">About</a></li>
-                    <li><a href="#education">Education</a></li>
+                    <li><a href="#work">Work</a></li>
                     <li><a href="#experience">Experience</a></li>
-                    <li><a href="#strengths">Strengths</a></li>
-                    <li><a href="#tech-stack">Tech Stack</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#certificates">Certificates</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#background">Teaching &amp; Education</a></li>
+                    <li><a class="btn btn--primary nav-cta" href="#contact">Contact</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container" style="display: flex; justify-content: center; align-items: center; gap: 60px; flex-wrap: wrap;">
-            <div class="hero-image">
-                <img src="images/profile/profile_image.jpg" alt="Ziad Mohamed - Flutter Developer">
-            </div>
-            <div class="hero-content">
-                <h1>Hello, I'm Ziad Mohamed</h1>
-                <p>A passionate mobile developer proficient in Flutter and Android development.</p>
-                <a href="#projects" class="hero-btn">View My Projects</a>
-            </div>
-        </div>
-    </section>
+    <main id="main">
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container section-title">
-            <h2>About Me</h2>
-        </div>
-        <div class="container about-content">
-            <div class="about-text">
-                <p>I am a computer science graduate with over one year of experience as a native android mobile
-                    developer. Currently, I am focused on Flutter app development, leveraging my expertise to create
-                    cross-platform mobile applications. My background in android development provides a strong
-                    foundation in mobile technologies, and my transition to flutter reflects my commitment to staying at
-                    the forefront of mobile app innovation.</p>
-                <div class="skills">
-                    <h4>Skills</h4>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>Flutter</span>
-                            <span>90%</span>
+        <!-- ======================== Hero ======================== -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-grid">
+                    <div>
+                        <div class="hero-meta">
+                            <span class="status">Open to remote &amp; hybrid roles</span>
+                            <span class="mono">Cairo, Egypt · GMT+2</span>
                         </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 90%;"></div>
+
+                        <h1 id="hero-title">Flutter apps, built properly and <em>shipped to the stores.</em></h1>
+
+                        <p class="hero-lede">
+                            I'm <strong>Ziad Mohamed Elsayed</strong>, a Flutter &amp; mobile developer with 4+ years
+                            on Android and iOS. I've worked across the whole app, from Clean Architecture and BLoC to
+                            REST and Firebase integrations, UI built from Figma designs, and store releases. Currently
+                            a Flutter Developer at <strong>NextEra MEA</strong>.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a class="btn btn--primary" href="#work">
+                                View selected work
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg>
+                            </a>
+                            <a class="btn btn--ghost" id="cv-link" href="mailto:ziadm707.zm@gmail.com?subject=CV%20request">
+                                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                                <span data-cv-label>Request my CV</span>
+                            </a>
+                            <a class="btn btn--ghost" href="#contact">Contact me</a>
                         </div>
                     </div>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>Android Development</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 80%;"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>Dart</span>
-                            <span>85%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 85%;"></div>
-                        </div>
+
+                    <div class="hero-visual" aria-hidden="true">
+                        <figure class="device">
+                            <img src="images/optimized/esar/home.jpg" width="600" height="1299" alt=""
+                                fetchpriority="high">
+                        </figure>
+                        <figure class="device">
+                            <img src="images/optimized/squash/courts.jpg" width="600" height="1299" alt=""
+                                fetchpriority="high">
+                        </figure>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Education Section -->
-    <section id="education" class="education-experience">
-        <div class="container section-title">
-            <h2>Education</h2>
-        </div>
-        <div class="container timeline-container">
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="date">2018 - 2022</div>
-                    <h3>BSc in Computer Science</h3>
-                    <p>Higher Future Institute for Specialized Technological Studies</p>
-                    <p>Grade: Cumulative GPA 3.55 / 4.00, Ranked: 7th in my class</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="education-experience">
-        <div class="container section-title">
-            <h2>Work Experience</h2>
-        </div>
-        <div class="container timeline-container">
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="date">February 2024 - Current</div>
-                    <h3>Computer Science Teaching Assistant</h3>
-                    <p>Higher Future Institute for Specialized Technological Studies</p>
-                </div>
-                <div class="timeline-item">
-                    <div class="date">2022 - Current</div>
-                    <h3>Flutter Developer Freelancer</h3>
-                    <p>Developed and deployed cross-platform mobile applications using Flutter. Collaborated with
-                        clients to gather requirements and deliver custom mobile solutions.</p>
-                </div>
-                <div class="timeline-item">
-                    <div class="date">2021 - 2022</div>
-                    <h3>Native Android Developer</h3>
-                    <p>Developed and deployed native Android applications, utilizing Android SDK, Java, and Kotlin.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container section-title">
-            <h2>Projects</h2>
-        </div>
-        <div class="container project-grid">
-
-            <!-- Physio Prime -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/projects/clinic_management/admin_board.png" alt="Physio Prime - Clinic Management System">
-                    <div class="project-image-overlay">
-                        <i class="fas fa-eye"></i>
+                <dl class="facts">
+                    <div class="fact">
+                        <dt>4+ years</dt>
+                        <dd>building mobile apps, native Android first, Flutter since 2022</dd>
                     </div>
-                </div>
-                <div class="project-info">
-                    <h3>Physio Prime - Clinic Management System</h3>
+                    <div class="fact">
+                        <dt>5+ apps</dt>
+                        <dd>shipped to production at Future Tech, 2022–2025</dd>
+                    </div>
+                    <div class="fact">
+                        <dt>App Store</dt>
+                        <dd>Esar and Squash Spot are live; see the case studies below</dd>
+                    </div>
+                    <div class="fact">
+                        <dt>200+</dt>
+                        <dd>students taught and mentored in Flutter and computer science</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- ======================== About ======================== -->
+        <section class="section" id="about" aria-labelledby="about-title">
+            <div class="container about-grid">
+                <figure class="portrait reveal">
+                    <img src="images/optimized/profile/ziad.jpg" width="640" height="640"
+                        alt="Portrait of Ziad Mohamed Elsayed" loading="lazy" decoding="async">
+                    <figcaption class="mono">Ziad Mohamed Elsayed · Cairo</figcaption>
+                </figure>
+
+                <div class="about-copy reveal">
+                    <span class="eyebrow">About</span>
+                    <h2 class="section-title" id="about-title">A mobile developer who cares what happens after the merge.</h2>
                     <p>
-                        Flutter Web-based system for managing clinic appointments and patient data.
-                        Includes a weekly schedule grid, WhatsApp integration for booking, and local data persistence using Hive.
-                        Built with BLoC for state management and is future-ready for backend integration.
+                        I started in native Android with Java and Kotlin, shipping freelance apps to Google Play, and
+                        moved to Flutter in 2022. Since then I've built production apps in healthcare, transportation,
+                        education and sports, and taken features from a Figma file to a store release.
                     </p>
-                    <div class="test-credentials" style="margin-top: 15px; font-size: 14px; background-color: #f0f0f0; padding: 10px; border-radius: 5px; color: #333;">
-                        <strong>Demo access:</strong> available on request. <a href="mailto:Ziadm707.zm@gmail.com?subject=Demo%20access%20request">Email me</a>.
-                    </div>
-                    <div class="project-media" style="margin-top: 15px; margin-bottom: 15px;">
-                        <h4>Screenshots:</h4>
-                        <img src="images/projects/clinic_management/admin_board.png"
-                            alt="Physio Prime Admin Board"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/clinic_management/login.png"
-                            alt="Physio Prime Login"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/clinic_management/add_client.png"
-                            alt="Physio Prime Add Client"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/clinic_management/finance.png"
-                            alt="Physio Prime Finance"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/clinic_management/service_packages.png"
-                            alt="Physio Prime Service Packages"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/ziadmohamed707/clinic_web" target="_blank" rel="noopener noreferrer"><i
-                                class="fab fa-github"></i> GitHub</a>
-                        <a href="https://ziadmohamed707.github.io/clinic_web/" target="_blank" rel="noopener noreferrer"
-                            style="background-color: var(--secondary-color);"><i class="fas fa-external-link-alt"></i>
-                            Live Demo</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Esar Car Rental -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/projects/Esar/splash.png" alt="Esar Car Rental App">
-                    <div class="project-image-overlay">
-                        <i class="fas fa-eye"></i>
-                    </div>
-                </div>
-                <div class="project-info">
-                    <h3>Esar Car Rental Saudi Arabia</h3>
                     <p>
-                        Flutter mobile application for car rental services in Saudi Arabia.
-                        Features include user authentication, car listings, booking system, and payment integration.
-                        Designed with a user-friendly interface and responsive design for various devices.
+                        I like code the next person can work in: feature-based Clean Architecture, predictable state
+                        with BLoC, business logic covered by unit tests, and pull requests that explain themselves.
+                        Teaching Flutter part-time keeps me honest about why those decisions matter.
                     </p>
-                    <div class="project-media" style="margin-top: 15px; margin-bottom: 15px;">
-                        <h4>Screenshots:</h4>
-                        <img src="images/projects/Esar/details.png"
-                            alt="Esar Car Details"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/Esar/splash.png"
-                            alt="Esar Splash Screen"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/Esar/language.png"
-                            alt="Esar Language Selection"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/Esar/login.png"
-                            alt="Esar Login"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/Esar/signup.png"
-                            alt="Esar Signup"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/Esar/slider.png"
-                            alt="Esar Onboarding Slider"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/Esar/home.png"
-                            alt="Esar Home Screen"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/Esar/home2.png"
-                            alt="Esar Home Screen 2"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/Esar/partners.png"
-                            alt="Esar Partners"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/Esar/profile.png"
-                            alt="Esar Profile"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/Esar/search.png"
-                            alt="Esar Search"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                    </div>
-                    <div class="project-links">
-                        <a href="https://apps.apple.com/eg/app/esar-car-rental/id6755410743" target="_blank" rel="noopener noreferrer"
-                            style="background-color: var(--secondary-color);"><i class="fas fa-external-link-alt"></i>
-                            Apple Live App</a>
-                    </div>
+
+                    <ul class="values">
+                        <li>
+                            <h3>Delivery, end to end</h3>
+                            <p>UI from Figma in Material 3, API integration, store submission, and production debugging
+                                after release.</p>
+                        </li>
+                        <li>
+                            <h3>Maintainable architecture</h3>
+                            <p>Clean Architecture, Repository pattern and dependency injection, so features stay
+                                testable and replaceable.</p>
+                        </li>
+                        <li>
+                            <h3>Real backends</h3>
+                            <p>REST/JSON with Dio, Firebase (Auth, Firestore, Cloud Functions, FCM), payments, maps and
+                                offline storage.</p>
+                        </li>
+                        <li>
+                            <h3>Clear communication</h3>
+                            <p>Explaining architecture and state management to students since 2024, which carries over to
+                                code reviews and onboarding.</p>
+                        </li>
+                    </ul>
                 </div>
             </div>
+        </section>
 
-            <!-- SquashBase -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/projects/SquashBase/splash.png" alt="SquashBase - Squash Club Management System">
-                    <div class="project-image-overlay">
-                        <i class="fas fa-eye"></i>
-                    </div>
-                </div>
-                <div class="project-info">
-                    <h3>SquashBase - Squash Club Management System</h3>
-                    <p>
-                        Flutter Web-based system for managing squash club operations and member data.
-                        Includes a weekly schedule grid, WhatsApp integration for booking, and local data persistence using Hive.
-                        Built with BLoC for state management and is future-ready for backend integration.
+        <!-- ======================== Work ======================== -->
+        <section class="section" id="work" aria-labelledby="work-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="eyebrow">Selected work</span>
+                    <h2 class="section-title" id="work-title">Apps people actually use.</h2>
+                    <p class="section-lede">
+                        Three production projects, two live on the App Store and one web app with a public demo.
+                        Client codebases are private, so these case studies describe the product and my part in it,
+                        not internal code.
                     </p>
-                    <div class="test-credentials" style="margin-top: 15px; font-size: 14px; background-color: #f0f0f0; padding: 10px; border-radius: 5px; color: #333;">
-                        <strong>Demo access:</strong> available on request. <a href="mailto:Ziadm707.zm@gmail.com?subject=Demo%20access%20request">Email me</a>.
-                    </div>
-                    <div class="project-media" style="margin-top: 15px; margin-bottom: 15px;">
-                        <h4>Screenshots:</h4>
-                        <img src="images/projects/SquashBase/splash.png"
-                            alt="SquashBase Splash"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/SquashBase/clubs.png"
-                            alt="SquashBase Clubs"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/SquashBase/courts.png"
-                            alt="SquashBase Courts"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/SquashBase/home.png"
-                            alt="SquashBase Home"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/SquashBase/login.png"
-                            alt="SquashBase Login"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/SquashBase/profile.png"
-                            alt="SquashBase Profile"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/SquashBase/signup.png"
-                            alt="SquashBase Signup"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/SquashBase/tournaments.png"
-                            alt="SquashBase Tournaments"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                    </div>
-                    <div class="project-links">
-                        <a href="https://apps.apple.com/eg/app/squash-spot/id6768543919" target="_blank" rel="noopener noreferrer"
-                            style="background-color: var(--secondary-color);"><i class="fas fa-external-link-alt"></i>
-                            Apple Live App</a>
-                    </div>
-                </div>
-            </div>
+                </header>
 
-            <!-- Lifeplus -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/projects/smart_watch/Loginsplash.png" alt="Lifeplus - Smart Watch Health Monitor">
-                    <div class="project-image-overlay">
-                        <i class="fas fa-eye"></i>
+                <!-- Case: Squash Spot -->
+                <article class="case reveal" aria-labelledby="case-squash">
+                    <div class="case-media">
+                        <div class="screens" data-gallery="squash">
+                            <button class="shot" type="button" data-caption="Squash Spot: court availability by date and session length">
+                                <span class="device"><img src="images/optimized/squash/courts.jpg" width="600" height="1299"
+                                        alt="Squash Spot court booking screen showing time slots across several courts"
+                                        loading="lazy" decoding="async"></span>
+                            </button>
+                            <button class="shot" type="button" data-caption="Squash Spot: club search with area and city filters">
+                                <span class="device"><img src="images/optimized/squash/clubs.jpg" width="600" height="1299"
+                                        alt="Squash Spot club list with search, sort and area filters" loading="lazy"
+                                        decoding="async"></span>
+                            </button>
+                            <button class="shot" type="button" data-caption="Squash Spot: launch screen">
+                                <span class="device"><img src="images/optimized/squash/splash.jpg" width="600" height="1299"
+                                        alt="Squash Spot launch screen with the app logo" loading="lazy" decoding="async"></span>
+                            </button>
+                        </div>
                     </div>
-                </div>
-                <div class="project-info">
-                    <h3>Lifeplus</h3>
-                    <p>This system is designed to continuously track key physiological parameters of individuals, such
-                        as heart rate, blood oxygen level (SPO2), and temperature. It aims to provide real-time health
-                        monitoring, especially for those with chronic diseases who require constant care.</p>
-                    <div class="project-media" style="margin-top: 15px; margin-bottom: 15px;">
-                        <h4>Screenshots:</h4>
-                        <img src="images/projects/smart_watch/Login-4.png"
-                            alt="Lifeplus Screen 1"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/smart_watch/Login.png"
-                            alt="Lifeplus Login"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/smart_watch/Login-1.png"
-                            alt="Lifeplus Screen 2"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/smart_watch/Login-2.png"
-                            alt="Lifeplus Screen 3"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/smart_watch/Login-3.png"
-                            alt="Lifeplus Screen 4"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/ziadmohamed707/Smart-Watch-Diseases-System.git" target="_blank" rel="noopener noreferrer"><i
-                                class="fab fa-github"></i> GitHub</a>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Scholar Chat -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/projects/chat_app/image1.png" alt="Scholar Chat - Academic Communication App">
-                    <div class="project-image-overlay">
-                        <i class="fas fa-eye"></i>
+                    <div class="case-body">
+                        <div class="case-tags">
+                            <span class="tag tag--live">Live on App Store</span>
+                            <span class="tag">Production</span>
+                            <span class="tag">Sports</span>
+                        </div>
+                        <h3 id="case-squash">Squash Spot</h3>
+                        <p class="case-summary">
+                            A court-booking and club platform for squash players in Egypt: find a club, pick a date and
+                            session length, and book an open court. It also covers tournaments, results and a player community.
+                        </p>
+
+                        <dl class="case-facts">
+                            <dt>Role</dt>
+                            <dd>Flutter Developer</dd>
+                            <dt>Platform</dt>
+                            <dd>iOS &amp; Android (Flutter)</dd>
+                            <dt>Stack</dt>
+                            <dd>Flutter, Dart, BLoC, Firebase, REST APIs, Google Maps, payments</dd>
+                        </dl>
+
+                        <ul class="case-points">
+                            <li><strong>Availability grid</strong> that lays out every court side by side and
+                                recalculates slots and prices for the chosen day and duration.</li>
+                            <li><strong>Role-based access</strong> separating players from club staff, so each
+                                sees and manages only what they should.</li>
+                            <li><strong>Club discovery</strong> with search, sorting and area/city filters, backed by
+                                REST endpoints and map-based locations.</li>
+                        </ul>
+
+                        <div class="case-links">
+                            <a class="link-arrow" href="https://apps.apple.com/eg/app/squash-spot/id6768543919"
+                                target="_blank" rel="noopener noreferrer">
+                                View on the App Store
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                            </a>
+                            <span class="case-note">Source code is private (client project).</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case: Esar -->
+                <article class="case case--flip reveal" aria-labelledby="case-esar">
+                    <div class="case-media">
+                        <div class="screens" data-gallery="esar">
+                            <button class="shot" type="button" data-caption="Esar: home with city selection">
+                                <span class="device"><img src="images/optimized/esar/home.jpg" width="600" height="1299"
+                                        alt="Esar home screen with Jeddah and Riyadh city cards" loading="lazy"
+                                        decoding="async"></span>
+                            </button>
+                            <button class="shot" type="button" data-caption="Esar: car details in Arabic with booking action">
+                                <span class="device"><img src="images/optimized/esar/details.jpg" width="600" height="1299"
+                                        alt="Esar car details screen with Arabic description, daily price and Book Now button"
+                                        loading="lazy" decoding="async"></span>
+                            </button>
+                            <button class="shot" type="button" data-caption="Esar: car search with type, city and transmission filters">
+                                <span class="device"><img src="images/optimized/esar/search.jpg" width="600" height="1299"
+                                        alt="Esar search screen listing rental cars with daily prices and ratings" loading="lazy" decoding="async"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="case-body">
+                        <div class="case-tags">
+                            <span class="tag tag--live">Live on App Store</span>
+                            <span class="tag">Production</span>
+                            <span class="tag">Car rental · Saudi Arabia</span>
+                        </div>
+                        <h3 id="case-esar">Esar Car Rental</h3>
+                        <p class="case-summary">
+                            A bilingual car-rental app for Saudi Arabia. Customers browse cars by city, compare
+                            details, prices and reviews, check the pickup location, and book.
+                        </p>
+
+                        <dl class="case-facts">
+                            <dt>Role</dt>
+                            <dd>Flutter Developer</dd>
+                            <dt>Platform</dt>
+                            <dd>iOS &amp; Android (Flutter)</dd>
+                            <dt>Stack</dt>
+                            <dd>Flutter, Dart, REST APIs, Firebase, Google Maps</dd>
+                        </dl>
+
+                        <ul class="case-points">
+                            <li><strong>Arabic and English</strong> with a language picker and right-to-left layouts,
+                                so long Arabic content stays readable next to English UI.</li>
+                            <li><strong>Booking flow</strong> from city, through search and car details with
+                                image gallery, reviews and location tabs, to booking.</li>
+                            <li><strong>API-driven catalogue</strong> covering cities, cars and partners loaded from the
+                                backend, with push notifications for updates.</li>
+                        </ul>
+
+                        <div class="case-links">
+                            <a class="link-arrow" href="https://apps.apple.com/eg/app/esar-car-rental/id6755410743"
+                                target="_blank" rel="noopener noreferrer">
+                                View on the App Store
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                            </a>
+                            <span class="case-note">Source code is private (client project).</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case: Physio Prime -->
+                <article class="case reveal" aria-labelledby="case-physio">
+                    <div class="case-media" data-gallery="physio">
+                        <button class="shot browser-shot" type="button" data-caption="Physio Prime: admin dashboard with the appointment schedule by doctor">
+                            <span class="browser" style="display:block">
+                                <span class="browser-bar"><span></span><span></span><span></span><span class="mono">Physio Prime · Flutter Web</span></span>
+                                <img src="images/optimized/clinic/admin_board.jpg" width="1280" height="583"
+                                    alt="Physio Prime dashboard with appointment stats and a schedule grid per doctor"
+                                    loading="lazy" decoding="async">
+                            </span>
+                        </button>
+                        <div class="thumbs">
+                            <button class="shot" type="button" data-caption="Physio Prime: client records">
+                                <img src="images/optimized/clinic/client_list.jpg" width="1280" height="652"
+                                    alt="Physio Prime client list" loading="lazy" decoding="async">
+                            </button>
+                            <button class="shot" type="button" data-caption="Physio Prime: daily financial summary of payments, purchases and bills">
+                                <img src="images/optimized/clinic/finance.jpg" width="1280" height="638"
+                                    alt="Physio Prime financial management screen" loading="lazy" decoding="async">
+                            </button>
+                            <button class="shot" type="button" data-caption="Physio Prime: service packages">
+                                <img src="images/optimized/clinic/service_packages.jpg" width="1280" height="658"
+                                    alt="Physio Prime service packages screen" loading="lazy" decoding="async">
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="case-body">
+                        <div class="case-tags">
+                            <span class="tag tag--live">Live demo</span>
+                            <span class="tag">Flutter Web</span>
+                            <span class="tag">Healthcare</span>
+                        </div>
+                        <h3 id="case-physio">Physio Prime</h3>
+                        <p class="case-summary">
+                            A clinic management system for a physiotherapy practice. It covers scheduling, client
+                            records, service packages and daily finances, with a separate admin panel for doctors and users.
+                        </p>
+
+                        <dl class="case-facts">
+                            <dt>Role</dt>
+                            <dd>Built end to end</dd>
+                            <dt>Platform</dt>
+                            <dd>Web (Flutter Web)</dd>
+                            <dt>Stack</dt>
+                            <dd>Flutter Web, BLoC, Hive, Firebase, WhatsApp integration</dd>
+                        </dl>
+
+                        <ul class="case-points">
+                            <li><strong>Weekly schedule grid</strong> per doctor, showing open and booked slots at
+                                a glance, with bookings and reminders sent through WhatsApp.</li>
+                            <li><strong>Local-first data</strong> with Hive for fast persistence, structured so the
+                                storage layer can move to a backend without touching the UI.</li>
+                            <li><strong>BLoC state management</strong> keeps scheduling, finance and records as
+                                independent features.</li>
+                        </ul>
+
+                        <div class="case-links">
+                            <a class="link-arrow" href="https://ziadmohamed707.github.io/clinic_web/" target="_blank"
+                                rel="noopener noreferrer">
+                                Open live demo
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                            </a>
+                            <a class="link-arrow" href="https://github.com/ziadmohamed707/clinic_web" target="_blank"
+                                rel="noopener noreferrer">
+                                Build on GitHub
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                            </a>
+                            <span class="case-note">Demo login available on request.</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Other projects -->
+                <div class="more-head reveal">
+                    <h3>Personal &amp; learning projects</h3>
+                    <a class="link-arrow" href="https://github.com/ziadmohamed707" target="_blank" rel="noopener noreferrer">
+                        All repositories
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                    </a>
+                </div>
+
+                <ul class="more-list reveal">
+                    <li class="more-item" data-gallery="lifeplus">
+                        <button class="shot" type="button" data-caption="Lifeplus: live vitals from a connected smartwatch">
+                            <img src="images/optimized/lifeplus/screen1.jpg" width="600" height="1304"
+                                alt="Lifeplus vitals dashboard" loading="lazy" decoding="async">
+                        </button>
+                        <div>
+                            <h4>Lifeplus <span class="tag">Personal project</span></h4>
+                            <p>Health monitor for people with chronic conditions. It pairs with a smartwatch over
+                                Bluetooth Low Energy and tracks heart rate, SpO₂ and temperature.</p>
+                            <p class="stack mono">Flutter · flutter_blue_plus (BLE) · Riverpod · BLoC · Dio · Hive · go_router</p>
+                        </div>
+                        <a class="link-arrow more-link" href="https://github.com/ziadmohamed707/Smart-Watch-Diseases-System"
+                            target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                    </li>
+
+                    <li class="more-item" data-gallery="chat">
+                        <button class="shot" type="button" data-caption="Scholar Chat: real-time conversation">
+                            <img src="images/optimized/chat/chat.jpg" width="600" height="1336"
+                                alt="Scholar Chat conversation screen" loading="lazy" decoding="async">
+                        </button>
+                        <div>
+                            <h4>Scholar Chat <span class="tag">Learning project</span></h4>
+                            <p>Real-time chat for students and teachers, built on Firebase Authentication and Cloud
+                                Firestore streams.</p>
+                            <p class="stack mono">Flutter · Firebase Auth · Cloud Firestore</p>
+                        </div>
+                        <a class="link-arrow more-link" href="https://github.com/ziadmohamed707/scholar_chat_setup-main"
+                            target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                    </li>
+
+                    <li class="more-item" data-gallery="medlife">
+                        <button class="shot" type="button" data-caption="MedLife: product catalogue">
+                            <img src="images/optimized/medlife/home.jpg" width="375" height="1083"
+                                alt="MedLife product catalogue screen" loading="lazy" decoding="async">
+                        </button>
+                        <div>
+                            <h4>MedLife <span class="tag">Personal project</span></h4>
+                            <p>E-commerce app for medical products, with a catalogue, a cart, and sign-up with email-code
+                                verification and password reset.</p>
+                            <p class="stack mono">Flutter · Dart</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ======================== Experience ======================== -->
+        <section class="section" id="experience" aria-labelledby="experience-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="eyebrow">Experience</span>
+                    <h2 class="section-title" id="experience-title">Where I've built.</h2>
+                </header>
+
+                <ol class="timeline">
+                    <li class="role reveal">
+                        <div class="role-when mono">
+                            2025 – Present<br>
+                            <span class="current">Current role</span>
+                        </div>
+                        <div>
+                            <h3>Flutter Developer</h3>
+                            <p class="role-org">NextEra MEA · Egypt</p>
+                            <ul class="role-points">
+                                <li>Building cross-platform Flutter apps on a Clean Architecture codebase.</li>
+                                <li>Turning Figma designs into Material 3 UI and integrating REST and Firebase services,
+                                    with BLoC for state.</li>
+                                <li>Working in an Agile team with Git-based workflows and code review.</li>
+                            </ul>
+                            <div class="role-stack">
+                                <span class="tag">Flutter</span><span class="tag">BLoC</span><span class="tag">Clean Architecture</span><span class="tag">Material 3</span><span class="tag">Firebase</span>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="role reveal">
+                        <div class="role-when mono">2022 – 2025</div>
+                        <div>
+                            <h3>Flutter Developer</h3>
+                            <p class="role-org">Future Tech · Egypt</p>
+                            <ul class="role-points">
+                                <li>Built and shipped 5+ production Flutter apps for healthcare, transportation,
+                                    education and sports clients on Android and iOS.</li>
+                                <li>Set up CI/CD with GitHub Actions and Codemagic to automate builds and store delivery.</li>
+                                <li>Profiled and fixed performance and memory issues on both platforms.</li>
+                            </ul>
+                            <div class="role-stack">
+                                <span class="tag">Flutter</span><span class="tag">REST</span><span class="tag">Firebase</span><span class="tag">GitHub Actions</span><span class="tag">Codemagic</span>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="role reveal">
+                        <div class="role-when mono">2021 – 2022</div>
+                        <div>
+                            <h3>Native Android Developer</h3>
+                            <p class="role-org">Freelance</p>
+                            <ul class="role-points">
+                                <li>Delivered three native Android apps in Java and Kotlin, published on Google Play.</li>
+                                <li>Integrated payment gateways and real-time backends.</li>
+                            </ul>
+                            <div class="role-stack">
+                                <span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Android SDK</span>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ======================== Skills ======================== -->
+        <section class="section" id="skills" aria-labelledby="skills-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="eyebrow">Skills</span>
+                    <h2 class="section-title" id="skills-title">What I work with.</h2>
+                    <p class="section-lede">Grouped by how I use them on a project, not by how many I can list.</p>
+                </header>
+
+                <div class="skills-grid reveal">
+                    <div class="skill-group">
+                        <h3>Mobile development</h3>
+                        <p>Cross-platform and native apps.</p>
+                        <ul class="chips">
+                            <li>Flutter</li><li>Dart</li><li>Android</li><li>iOS</li><li>Kotlin</li><li>Java</li>
+                            <li>Material 3</li><li>Responsive UI</li><li>Flutter Web</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Architecture &amp; state</h3>
+                        <p>Structure that stays maintainable.</p>
+                        <ul class="chips">
+                            <li>Clean Architecture</li><li>Feature-first structure</li><li>BLoC / Cubit</li>
+                            <li>Riverpod</li><li>Provider</li><li>MVVM</li><li>Repository pattern</li>
+                            <li>Dependency injection</li><li>SOLID</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Backend &amp; integrations</h3>
+                        <p>Connecting apps to real services.</p>
+                        <ul class="chips">
+                            <li>REST / JSON</li><li>Dio</li><li>Firebase Auth</li><li>Firestore</li>
+                            <li>Cloud Functions</li><li>FCM</li><li>Supabase</li><li>Stripe</li><li>Paymob</li>
+                            <li>Google Maps</li><li>Mapbox</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Device &amp; data</h3>
+                        <p>Hardware, storage and security.</p>
+                        <ul class="chips">
+                            <li>Bluetooth LE</li><li>Camera</li><li>Barcode scanning</li><li>GPS</li>
+                            <li>Hive</li><li>SQLite</li><li>Secure storage</li><li>Offline sync</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group skill-group--wide">
+                        <h3>Testing, quality &amp; workflow</h3>
+                        <p>How the work gets reviewed, tested and shipped.</p>
+                        <ul class="chips">
+                            <li>Unit tests</li><li>Widget tests</li><li>Mockito</li><li>Debugging &amp; profiling</li>
+                            <li>Code review</li><li>Git</li><li>GitHub</li><li>GitHub Actions</li><li>Codemagic CI/CD</li>
+                            <li>App Store &amp; Google Play publishing</li><li>Agile / Scrum</li><li>Figma</li>
+                        </ul>
                     </div>
                 </div>
-                <div class="project-info">
-                    <h3>Scholar Chat</h3>
-                    <p>A chat application designed for academic communication between students and teachers.</p>
-                    <div class="project-media" style="margin-top: 15px; margin-bottom: 15px;">
-                        <h4>Screenshots:</h4>
-                        <img src="images/projects/chat_app/image1.png" alt="Scholar Chat Main Screen"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/chat_app/Screenshot_1749900782.png"
-                            alt="Scholar Chat Screenshot 2"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/chat_app/Screenshot_1749900832.png"
-                            alt="Scholar Chat Screenshot 3"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/chat_app/Screenshot_1749900842.png"
-                            alt="Scholar Chat Screenshot 4"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <h4>Demo Video:</h4>
-                        <video width="100%" controls style="margin-bottom: 10px; background-color: #000;">
-                            <source src="images/projects/chat_app/402262080-3029916f-f92f-4c2f-ad10-154bd6429039.mp4"
-                                type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/ziadmohamed707/ScholarChat" target="_blank" rel="noopener noreferrer"><i
-                                class="fab fa-github"></i> GitHub</a>
+            </div>
+        </section>
+
+        <!-- ======================== Teaching & Education ======================== -->
+        <section class="section" id="background" aria-label="Teaching and education">
+            <div class="container split">
+                <div class="panel reveal">
+                    <span class="eyebrow">Teaching &amp; mentoring</span>
+                    <h2 id="teaching-title">I explain the code, too.</h2>
+                    <p class="panel-lede">
+                        Alongside development I teach part-time. It's made me better at the parts of the job that
+                        aren't typing: reviewing code, writing clear docs, and helping a newer developer get unstuck.
+                    </p>
+
+                    <div class="teach-card">
+                        <h3>Computer Science Teaching Assistant</h3>
+                        <span class="mono">Higher Future Institute · Feb 2024 – Present · Part-time</span>
+                        <ul class="role-points">
+                            <li>Teach and mentor 200+ students in programming and Flutter development, covering BLoC,
+                                Clean Architecture and app structure.</li>
+                            <li>Built a Flutter Web + Firebase feedback system used to collect and act on student
+                                feedback.</li>
+                        </ul>
                     </div>
                 </div>
-            </div>
 
-            <!-- MedLife -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/projects/ecommerce/login.png" alt="MedLife - Medical E-Commerce App">
-                    <div class="project-image-overlay">
-                        <i class="fas fa-eye"></i>
+                <div class="panel reveal">
+                    <span class="eyebrow">Education</span>
+                    <h2 id="education-title">Education &amp; certifications</h2>
+
+                    <div class="edu-degree">
+                        <h3>B.Sc. Computer Science</h3>
+                        <p>Higher Future Institute for Specialized Technological Studies · 2018 – 2022</p>
+                        <div class="grade">
+                            <span class="tag">GPA 3.55 / 4.00</span>
+                            <span class="tag">Ranked 7th in class</span>
+                        </div>
+                    </div>
+
+                    <h3 class="subhead">Certifications</h3>
+                    <ul class="edu-list">
+                        <li><strong>Flutter Clean Architecture &amp; State Management</strong><span>Udemy</span><span class="mono">2024</span></li>
+                        <li><strong>The Complete Flutter &amp; Dart Development Course</strong><span>Udemy</span><span class="mono">2022</span></li>
+                        <li><strong>Android Development Diploma</strong><span>AMIT Learning</span><span class="mono">2020</span></li>
+                        <li><strong>Software Development Fundamentals</strong><span>Microsoft</span><span class="mono">2020</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== Contact ======================== -->
+        <section class="section contact" id="contact" aria-labelledby="contact-title">
+            <div class="container contact-grid">
+                <div class="reveal">
+                    <span class="eyebrow">Contact</span>
+                    <h2 id="contact-title">Hiring for a Flutter role? Let's talk.</h2>
+                    <p class="contact-lede">
+                        I'm open to remote and hybrid positions. Email is the fastest way to reach me, and I'll
+                        reply with my CV and availability.
+                    </p>
+                    <div class="email-row">
+                        <a class="email-link" href="mailto:ziadm707.zm@gmail.com">ziadm707.zm@gmail.com</a>
+                        <button class="copy-btn" type="button" data-copy="ziadm707.zm@gmail.com" hidden>
+                            <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+                            <span>Copy</span>
+                        </button>
+                        <span class="visually-hidden" role="status" aria-live="polite" id="copy-status"></span>
                     </div>
                 </div>
-                <div class="project-info">
-                    <h3>MedLife</h3>
-                    <p>An e-commerce application designed for medical products, allowing users to browse and purchase
-                        items online.</p>
-                    <div class="project-media" style="margin-top: 15px; margin-bottom: 15px;">
-                        <h4>Screenshots:</h4>
-                        <img src="images/projects/ecommerce/login (1).png" alt="MedLife Login"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/ecommerce/home.png" alt="MedLife Home"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/ecommerce/home (1).png" alt="MedLife Home 2"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/ecommerce/home (2).png" alt="MedLife Home 3"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/ecommerce/cart.png" alt="MedLife Cart"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/ecommerce/code for verification.png"
-                            alt="MedLife Verification"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                        <img src="images/projects/ecommerce/reset password.png" alt="MedLife Reset Password"
-                            style="max-width: 100px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/ziadmohamed707/MedLife" target="_blank" rel="noopener noreferrer"><i
-                                class="fab fa-github"></i> GitHub</a>
-                    </div>
-                </div>
-            </div>
 
-        </div>
-    </section>
+                <ul class="contact-links reveal">
+                    <li>
+                        <a href="mailto:ziadm707.zm@gmail.com?subject=Flutter%20role">
+                            <span class="label"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg> Email</span>
+                            <span class="mono">Write to me</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/ziad-mohamed-7a5b841a1/" target="_blank" rel="noopener noreferrer">
+                            <span class="label"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-linkedin" /></svg> LinkedIn</span>
+                            <span class="mono">ziad-mohamed</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ziadmohamed707" target="_blank" rel="noopener noreferrer">
+                            <span class="label"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github" /></svg> GitHub</span>
+                            <span class="mono">ziadmohamed707</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:ziadm707.zm@gmail.com?subject=CV%20request" id="cv-link-2">
+                            <span class="label"><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg> <span data-cv-label>Request my CV</span></span>
+                            <span class="mono" data-cv-meta>By email</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
 
-    <!-- Strengths Section -->
-    <section id="strengths">
-        <div class="container section-title">
-            <h2>Key Strengths & Proficiencies</h2>
-        </div>
-        <div class="container">
-            <ul class="strengths-list">
-                <li><strong>Cross-Platform Mobile Development:</strong> Building high-performance, visually appealing applications for Android and iOS using Flutter and Dart.</li>
-                <li><strong>Native Android Expertise:</strong> Strong foundation in native Android development with Java and Kotlin, ensuring optimal device-specific performance and user experience.</li>
-                <li><strong>Full Lifecycle App Development:</strong> Experienced in all phases of mobile app development, from initial concept and requirement gathering through UI/UX design, development, testing, deployment, and post-launch maintenance.</li>
-                <li><strong>Backend Integration & BaaS:</strong> Skilled in integrating mobile applications with backend services, with strong proficiency in Firebase (Authentication, Firestore, Realtime Database, Cloud Functions).</li>
-                <li><strong>Advanced State Management:</strong> Expertise in implementing robust and scalable state management solutions in Flutter, primarily using BLoC and Cubit.</li>
-                <li><strong>API Development & Consumption:</strong> Proficient in designing, developing, and consuming RESTful APIs for seamless data exchange and third-party service integration.</li>
-                <li><strong>Device Connectivity:</strong> Proficient in integrating Bluetooth (Classic/BLE) for device-to-device communication and data exchange.</li>
-                <li><strong>Clean Code & Architectural Patterns:</strong> Committed to writing clean, well-documented, and maintainable code by applying established software design patterns (MVVM, MVC, MVP) and best practices.</li>
-                <li><strong>Version Control & Collaboration:</strong> Proficient in using Git and GitHub for efficient version control, branching strategies, and collaborative development in team environments.</li>
-                <li><strong>Agile Methodologies:</strong> Experienced in working within Agile (Scrum) development environments, contributing to iterative development cycles and continuous improvement.</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- Tech Stack Section -->
-    <section id="tech-stack">
-        <div class="container section-title">
-            <h2>Technologies & Tools</h2>
-        </div>
-        <div class="container">
-            <div class="tech-categories">
-                <div class="tech-category">
-                    <h3>Mobile Development</h3>
-                    <ul>
-                        <li><strong>Cross-Platform:</strong> Flutter, Dart</li>
-                        <li><strong>Native:</strong> Android (Java, Kotlin), Android SDK</li>
-                    </ul>
-                </div>
-                <div class="tech-category">
-                    <h3>Backend & Cloud Services</h3>
-                    <ul>
-                        <li>Firebase (Authentication, Firestore, Realtime Database, Cloud Functions, Firebase Hosting)</li>
-                    </ul>
-                </div>
-                <div class="tech-category">
-                    <h3>Programming Languages</h3>
-                    <ul>
-                        <li>Dart</li>
-                        <li>Java</li>
-                        <li>Kotlin</li>
-                        <li>Python (scripting, data analysis e.g., Pandas)</li>
-                        <li>MATLAB</li>
-                    </ul>
-                </div>
-                <div class="tech-category">
-                    <h3>Databases</h3>
-                    <ul>
-                        <li>SQLite</li>
-                        <li>MySQL</li>
-                        <li>Firebase Firestore / Realtime Database</li>
-                    </ul>
-                </div>
-                <div class="tech-category">
-                    <h3>Web Technologies</h3>
-                    <ul>
-                        <li>HTML5 (Basic Proficiency)</li>
-                        <li>CSS (Basic Proficiency)</li>
-                    </ul>
-                </div>
-                <div class="tech-category">
-                    <h3>Version Control</h3>
-                    <ul>
-                        <li>Git</li>
-                        <li>GitHub</li>
-                    </ul>
-                </div>
-                <div class="tech-category">
-                    <h3>Connectivity</h3>
-                    <ul>
-                        <li>Bluetooth (Classic, BLE)</li>
-                    </ul>
-                </div>
-                <div class="tech-category">
-                    <h3>State Management (Flutter)</h3>
-                    <ul>
-                        <li>BLoC</li>
-                        <li>Cubit</li>
-                    </ul>
-                </div>
-                <div class="tech-category">
-                    <h3>Architectural & Design Patterns</h3>
-                    <ul>
-                        <li>MVVM, MVC, MVP</li>
-                        <li>Clean Architecture principles</li>
-                    </ul>
-                </div>
-                <div class="tech-category">
-                    <h3>Development Methodologies</h3>
-                    <ul>
-                        <li>Agile (Scrum)</li>
-                    </ul>
-                </div>
-                <div class="tech-category">
-                    <h3>Development Environments & Tools</h3>
-                    <ul>
-                        <li>Android Studio</li>
-                        <li>Visual Studio Code</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certificates Section -->
-    <section id="certificates" class="certificates">
-        <div class="container section-title">
-            <h2>Certificates</h2>
-        </div>
-        <div class="container certificate-grid">
-            <div class="certificate-card">
-                <i class="fas fa-certificate"></i>
-                <h3>Flutter & Dart Development Course</h3>
-                <p>Completed various modules covering Dart, Widgets, and Firebase.</p>
-            </div>
-            <div class="certificate-card">
-                <i class="fas fa-certificate"></i>
-                <h3>Microsoft Software Development Fundamentals</h3>
-                <p>Microsoft [04/2020]</p>
-            </div>
-            <div class="certificate-card">
-                <i class="fas fa-certificate"></i>
-                <h3>Android Diploma Student at AMIT Learning</h3>
-                <p>Amit [02/2020]</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container section-title">
-            <h2>Contact Me</h2>
-        </div>
-        <div class="container contact-content">
-            <div class="contact-info">
-                <p><i class="fas fa-envelope"></i><a href="mailto:Ziadm707.zm@gmail.com">Ziadm707.zm@gmail.com</a></p>
-                <div class="social-links">
-                    <a href="https://github.com/ziadmohamed707" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/ziad-mohamed-7a5b841a1/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
-                </div>
-            </div>
-            <div class="contact-form">
-                <div class="form-group">
-                    <label for="name">Name:</label>
-                    <input type="text" id="name" placeholder="Your name">
-                </div>
-                <div class="form-group">
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" placeholder="Your email">
-                </div>
-                <div class="form-group">
-                    <label for="message">Message:</label>
-                    <textarea id="message" rows="5" placeholder="Your message"></textarea>
-                </div>
-                <button onclick="handleContactSubmit()">Send Message</button>
-                <div class="form-success" id="formSuccess">
-                    Opening your email app...
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; <span id="year"></span> Ziad Mohamed. All Rights Reserved.</p>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year">2026</span> Ziad Mohamed Elsayed</p>
+            <a href="#top">Back to top ↑</a>
         </div>
     </footer>
 
+    <!-- Screenshot viewer -->
+    <dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+        <button class="lb-btn lb-close" type="button" data-lb="close">
+            <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+            <span class="visually-hidden">Close</span>
+        </button>
+        <div class="lightbox-inner">
+            <button class="lb-btn lb-prev" type="button" data-lb="prev">
+                <svg class="icon" aria-hidden="true"><use href="#i-left" /></svg>
+                <span class="visually-hidden">Previous screenshot</span>
+            </button>
+            <figure>
+                <img id="lb-img" src="data:," alt="">
+                <figcaption id="lb-caption"></figcaption>
+            </figure>
+            <button class="lb-btn lb-next" type="button" data-lb="next">
+                <svg class="icon" aria-hidden="true"><use href="#i-right" /></svg>
+                <span class="visually-hidden">Next screenshot</span>
+            </button>
+        </div>
+    </dialog>
+
     <script>
-        // Dynamic footer year
-        document.getElementById('year').textContent = new Date().getFullYear();
+        (function () {
+            'use strict';
+            var root = document.documentElement;
+            root.classList.remove('no-js');
+            root.classList.add('js');
 
-        // Contact form handler
-        function handleContactSubmit() {
-            const name = document.getElementById('name').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const message = document.getElementById('message').value.trim();
+            var EMAIL = 'ziadm707.zm@gmail.com';
+            // Drop your current CV here to turn "Request my CV" into a direct download.
+            var CV_PATH = 'assets/Ziad_Mohamed_Elsayed_CV.pdf';
 
-            if (!name || !email || !message) {
-                alert('Please fill in all fields before sending.');
-                return;
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            /* ---------- Header: border on scroll ---------- */
+            var header = document.querySelector('.site-header');
+            var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            /* ---------- Mobile navigation ---------- */
+            var toggle = document.querySelector('.nav-toggle');
+            var nav = document.getElementById('site-nav');
+            var setMenu = function (open) {
+                nav.classList.toggle('is-open', open);
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+            };
+            toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+            nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
+            });
+
+            /* ---------- Active section indicator ---------- */
+            var links = Array.prototype.slice.call(document.querySelectorAll('.nav-list a[href^="#"]:not(.nav-cta)'));
+            if ('IntersectionObserver' in window) {
+                var byId = {};
+                links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+                var spy = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) return;
+                        links.forEach(function (a) { a.removeAttribute('aria-current'); });
+                        var link = byId[entry.target.id];
+                        if (link) link.setAttribute('aria-current', 'true');
+                    });
+                }, { rootMargin: '-45% 0px -50% 0px' });
+                document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+
+                /* ---------- Reveal on scroll ---------- */
+                var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var reveals = document.querySelectorAll('.reveal');
+                if (reduce) {
+                    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+                } else {
+                    var io = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+                        });
+                    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+                    reveals.forEach(function (el) { io.observe(el); });
+                }
+            } else {
+                document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
             }
 
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                alert('Please enter a valid email address.');
-                return;
+            /* ---------- CV: download if the file exists, otherwise request by email ---------- */
+            var cvLinks = [document.getElementById('cv-link'), document.getElementById('cv-link-2')];
+            var requestHref = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('CV request');
+            cvLinks.forEach(function (a) { a.setAttribute('href', requestHref); });
+            if (location.protocol !== 'file:' && window.fetch) {
+                fetch(CV_PATH, { method: 'HEAD' }).then(function (res) {
+                    if (!res.ok) return;
+                    cvLinks.forEach(function (a) {
+                        a.setAttribute('href', CV_PATH);
+                        a.setAttribute('download', '');
+                        a.querySelector('[data-cv-label]').textContent = 'Download CV';
+                        var meta = a.querySelector('[data-cv-meta]');
+                        if (meta) meta.textContent = 'PDF';
+                    });
+                }).catch(function () { /* keep the email fallback */ });
             }
 
-            // Open default mail client with pre-filled content
-            const subject = encodeURIComponent('Portfolio Contact from ' + name);
-            const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message);
-            window.location.href = 'mailto:ziadm707.zm@gmail.com?subject=' + subject + '&body=' + body;
+            /* ---------- Copy email ---------- */
+            var copyBtn = document.querySelector('[data-copy]');
+            var copyStatus = document.getElementById('copy-status');
+            if (copyBtn && navigator.clipboard && window.isSecureContext) {
+                copyBtn.hidden = false;
+                copyBtn.addEventListener('click', function () {
+                    navigator.clipboard.writeText(copyBtn.getAttribute('data-copy')).then(function () {
+                        copyBtn.querySelector('span').textContent = 'Copied';
+                        copyBtn.querySelector('use').setAttribute('href', '#i-check');
+                        copyStatus.textContent = 'Email address copied to clipboard';
+                        setTimeout(function () {
+                            copyBtn.querySelector('span').textContent = 'Copy';
+                            copyBtn.querySelector('use').setAttribute('href', '#i-copy');
+                            copyStatus.textContent = '';
+                        }, 2000);
+                    }).catch(function () {
+                        copyStatus.textContent = 'Could not copy. Please select the address manually.';
+                    });
+                });
+            }
 
-            document.getElementById('formSuccess').style.display = 'block';
-        }
+            /* ---------- Screenshot lightbox ---------- */
+            var dialog = document.getElementById('lightbox');
+            if (!dialog || typeof dialog.showModal !== 'function') {
+                document.querySelectorAll('.shot').forEach(function (b) { b.style.cursor = 'default'; });
+                return;
+            }
+            var lbImg = document.getElementById('lb-img');
+            var lbCap = document.getElementById('lb-caption');
+            var prevBtn = dialog.querySelector('[data-lb="prev"]');
+            var nextBtn = dialog.querySelector('[data-lb="next"]');
+            var items = [], index = 0, opener = null;
+
+            var show = function (i) {
+                index = i;
+                var btn = items[i];
+                var img = btn.querySelector('img');
+                lbImg.src = img.currentSrc || img.src;
+                lbImg.alt = img.alt;
+                lbCap.textContent = btn.getAttribute('data-caption') || img.alt;
+                prevBtn.disabled = i === 0;
+                nextBtn.disabled = i === items.length - 1;
+                var single = items.length < 2;
+                prevBtn.hidden = single; nextBtn.hidden = single;
+            };
+
+            document.addEventListener('click', function (e) {
+                var btn = e.target.closest('.shot');
+                if (!btn) return;
+                var group = btn.closest('[data-gallery]');
+                items = Array.prototype.slice.call((group || btn.parentNode).querySelectorAll('.shot'));
+                opener = btn;
+                show(items.indexOf(btn));
+                dialog.showModal();
+            });
+
+            dialog.addEventListener('click', function (e) {
+                var action = e.target.closest('[data-lb]');
+                if (action) {
+                    var a = action.getAttribute('data-lb');
+                    if (a === 'close') dialog.close();
+                    if (a === 'prev' && index > 0) show(index - 1);
+                    if (a === 'next' && index < items.length - 1) show(index + 1);
+                    return;
+                }
+                if (e.target === dialog || e.target.classList.contains('lightbox-inner')) dialog.close();
+            });
+
+            dialog.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft' && index > 0) show(index - 1);
+                if (e.key === 'ArrowRight' && index < items.length - 1) show(index + 1);
+            });
+
+            dialog.addEventListener('close', function () {
+                lbImg.src = 'data:,';
+                if (opener) opener.focus();
+            });
+        })();
     </script>
 </body>
 
